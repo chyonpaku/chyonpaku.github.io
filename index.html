@@ -17,5 +17,5 @@
 <script>
 const q=document.querySelector('input'),s=document.querySelector('select'),rows=[...document.querySelectorAll('details')];
 function filter(){let n=0;for(let r of rows){r.hidden=!!((s.value&&r.dataset.c!==s.value)||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));if(!r.hidden)n++;else r.open=false}document.querySelector('output').textContent=n?n+'件の記事':'該当する記事はありません'}
-q.oninput=s.onchange=filter;document.forms[0].onsubmit=e=>e.preventDefault();document.querySelectorAll('[data-filter]').forEach(a=>a.onclick=()=>{q.value='';s.value=a.dataset.filter;filter()});filter()
+q.oninput=s.onchange=filter;document.forms[0].onsubmit=e=>e.preventDefault();document.querySelectorAll('[data-filter]').forEach(a=>a.onclick=()=>{q.value='';s.value=a.dataset.filter;filter()});filter();function openLinkedArticle(){if(location.hash!=="#emergency-contraception")return;const entry=document.getElementById("emergency-contraception");if(!entry)return;q.value="";s.value="";filter();entry.open=true;requestAnimationFrame(()=>entry.scrollIntoView({block:"start"}));}window.addEventListener("hashchange",openLinkedArticle);openLinkedArticle();
 </script></html>
